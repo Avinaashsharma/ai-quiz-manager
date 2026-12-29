@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import BrandLogo from './BrandLogo';
 
 /* Simple inline SVG icons – no deps needed */
 const Icons = {
@@ -80,9 +81,9 @@ const Navbar: React.FC = () => {
       <nav className="bg-gradient-to-r from-orange-100 via-amber-50/50 to-white backdrop-blur-md border-b border-orange-200/40 sticky top-0 z-50 shadow-md">
         <div className="max-w-[1500px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16">
           <div className="flex items-center justify-between h-14">
-            <Link to={user ? dashboardPath : '/'} className="flex items-center gap-2">
-              <span className="text-orange-500 text-xl font-black leading-none">◆</span>
-              <span className="font-black text-gray-900 text-lg tracking-tight">AI Quiz Manager</span>
+            <Link to={user ? dashboardPath : '/'} className="flex items-center gap-2.5 group">
+              <BrandLogo className="w-8 h-8 shrink-0 rounded-[9px] shadow-sm shadow-orange-500/20 group-hover:scale-105 transition-transform" />
+              <span className="font-black text-gray-900 text-lg sm:text-xl tracking-tight">AI Quiz Manager</span>
             </Link>
 
             {user ? (

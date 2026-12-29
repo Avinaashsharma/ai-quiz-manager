@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import axios from 'axios';
+import BrandLogo from '../components/BrandLogo';
 
 const Register: React.FC = () => {
   const [name, setName] = useState('');
@@ -78,9 +79,7 @@ const Register: React.FC = () => {
         <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-orange-500 via-amber-400 to-orange-500" />
 
         <div className="text-center mb-6">
-          <div className="w-13 h-13 sm:w-14 sm:h-14 bg-gradient-to-br from-orange-500 to-amber-500 text-white rounded-2xl flex items-center justify-center mx-auto mb-3.5 shadow-lg shadow-orange-500/25">
-            <span className="text-2xl font-black leading-none">◆</span>
-          </div>
+          <BrandLogo className="w-14 h-14 mx-auto mb-3.5 rounded-[15px] shadow-lg shadow-orange-500/25" />
           <h2 className="text-2xl sm:text-3xl font-black text-gray-900 tracking-tight">Create account</h2>
           <p className="text-gray-500 text-xs sm:text-sm mt-1">Get started with AI Quiz Manager</p>
         </div>

@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import BrandLogo from './BrandLogo';
 
 interface FooterProps {
   className?: string;
@@ -12,7 +13,10 @@ const Footer: React.FC<FooterProps> = ({ className = 'mt-12' }) => {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
           {/* Brand */}
           <div>
-            <h3 className="text-white text-lg font-bold mb-3">AI Quiz Manager</h3>
+            <div className="flex items-center gap-2.5 mb-3">
+              <BrandLogo className="w-8 h-8 shrink-0 rounded-[9px]" />
+              <h3 className="text-white text-lg font-bold">AI Quiz Manager</h3>
+            </div>
             <p className="text-sm leading-relaxed text-gray-200">
               Create smart quizzes with AI, host live sessions, and track student performance — all in one platform.
             </p>
