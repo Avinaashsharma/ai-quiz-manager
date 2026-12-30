@@ -139,7 +139,7 @@ const Navbar: React.FC = () => {
               <div className="flex items-center gap-2">
                 <Link
                   to="/login"
-                  className={`text-sm px-4 py-1.5 rounded-lg font-medium transition-all ${
+                  className={`text-sm px-2.5 sm:px-4 py-1.5 rounded-lg font-medium transition-all ${
                     isLoginActive
                       ? 'bg-gray-900 text-white shadow-sm'
                       : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100'

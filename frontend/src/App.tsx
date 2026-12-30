@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { BrowserRouter, useLocation } from 'react-router-dom';
-import { AuthProvider } from './context/AuthContext';
+import { AuthProvider, useAuth } from './context/AuthContext';
 import AppRoutes from './routes/AppRoutes';
 import Navbar from './components/Navbar';
 
@@ -10,15 +10,24 @@ function ScrollToTop() {
   return null;
 }
 
+const AppContent: React.FC = () => {
+  const { user } = useAuth();
+  return (
+    <>
+      <Navbar />
+      <div className={user ? 'pb-12 sm:pb-0' : ''}>
+        <AppRoutes />
+      </div>
+    </>
+  );
+};
+
 const App: React.FC = () => {
   return (
     <BrowserRouter>
       <ScrollToTop />
       <AuthProvider>
-        <Navbar />
-        <div className="pb-12 sm:pb-0">
-          <AppRoutes />
-        </div>
+        <AppContent />
       </AuthProvider>
     </BrowserRouter>
   );

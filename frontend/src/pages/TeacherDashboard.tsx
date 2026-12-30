@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import api from '../services/api';
 import Footer from '../components/Footer';
+import FitName from '../components/FitName';
 
 interface QuizSummary {
   _id: string;
@@ -71,9 +72,12 @@ const TeacherDashboard: React.FC = () => {
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full flex-1 relative z-10">
         {/* Header */}
         <div className="mb-8">
-          <h1 className="flex items-baseline gap-1.5 flex-wrap">
-            <span className="text-lg font-medium text-gray-600">Welcome,</span>
-            <span className="text-3xl font-bold text-orange-400">{user?.name}</span>
+          <h1 className="flex flex-col">
+            <span className="text-base font-medium text-gray-600 leading-tight">Welcome,</span>
+            <FitName
+              name={user?.name}
+              className="w-fit max-w-full text-4xl sm:text-5xl whitespace-nowrap sm:whitespace-normal font-extrabold tracking-tight bg-gradient-to-r from-orange-600 via-orange-500 to-amber-500 bg-clip-text text-transparent leading-tight pb-0.5 sm:break-words"
+            />
           </h1>
           <p className="text-gray-500 text-sm mt-1">Here&apos;s an overview of your quizzes</p>
         </div>

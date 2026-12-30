@@ -29,7 +29,7 @@ const Home: React.FC = () => {
   const ctaRef = useScrollReveal();
 
   return (
-    <div className="min-h-[calc(100vh-56px)]">
+    <div className="min-h-[calc(100vh-56px)] overflow-x-clip">
       {/* Hero Section with Full-Width Dynamic Fluid Wave Background */}
       <section className="relative overflow-hidden w-full">
         {/* Dynamic Flowing Fluid Wave Background */}
